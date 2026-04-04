@@ -3,9 +3,6 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  // Reverted to original crisp white ambient light so the model remains clear
-  const ambientLight = new THREE.AmbientLight(0xffffff, 50); 
-  scene.add(ambientLight);
 
   const directionalLight = new THREE.DirectionalLight(0xff2222, 0); 
   directionalLight.intensity = 0;
