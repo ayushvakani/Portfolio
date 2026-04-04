@@ -3,8 +3,8 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  // Brighter warm ambient light so the model is actually visible
-  const ambientLight = new THREE.AmbientLight(0xff8888, 40); 
+  // Brighter white/warm ambient light so the model's base textures are visible
+  const ambientLight = new THREE.AmbientLight(0xffdddd, 80); 
   scene.add(ambientLight);
 
   const directionalLight = new THREE.DirectionalLight(0xff2222, 0); 

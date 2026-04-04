@@ -43,8 +43,8 @@ const Scene = () => {
       camera.zoom = 1.1;
       camera.updateProjectionMatrix();
 
-      // Deep red fog
-      scene.fog = new THREE.FogExp2(0x1a0000, 0.08);
+      // Deep red fog (lowered density so model isn't completely hidden)
+      scene.fog = new THREE.FogExp2(0x1a0000, 0.015);
 
       // Red/Orange Ember Particles
       const particleGeo = new THREE.BufferGeometry();
