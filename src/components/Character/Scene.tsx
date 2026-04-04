@@ -43,6 +43,27 @@ const Scene = () => {
       camera.zoom = 1.1;
       camera.updateProjectionMatrix();
 
+      // Deep red fog
+      scene.fog = new THREE.FogExp2(0x1a0000, 0.08);
+
+      // Red/Orange Ember Particles
+      const particleGeo = new THREE.BufferGeometry();
+      const particleCount = 150;
+      const posArray = new Float32Array(particleCount * 3);
+      for(let i=0; i<particleCount*3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 30; // spread
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const particleMat = new THREE.PointsMaterial({
+        size: 0.15,
+        color: 0xff4400,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending
+      });
+      const embers = new THREE.Points(particleGeo, particleMat);
+      scene.add(embers);
+
       let headBone: THREE.Object3D | null = null;
       let screenLight: any | null = null;
       let mixer: THREE.AnimationMixer;
@@ -120,6 +141,18 @@ const Scene = () => {
           light.setPointLight(screenLight);
         }
         const delta = clock.getDelta();
+        const time = clock.getElapsedTime();
+        
+        // Eerie camera breathing / subtle shake
+        camera.position.y += Math.sin(time * 2) * 0.004;
+        camera.position.x += Math.cos(time * 1.5) * 0.003;
+
+        // Floating embers
+        if (embers) {
+          embers.rotation.y += 0.001;
+          embers.position.y = Math.sin(time * 0.5) * 0.5;
+        }
+
         if (mixer) {
           mixer.update(delta);
         }
