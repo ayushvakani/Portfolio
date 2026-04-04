@@ -3,10 +3,11 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  const ambientLight = new THREE.AmbientLight(0x0a0000, 50); // Dark red ambient
+  // Brighter warm ambient light so the model is actually visible
+  const ambientLight = new THREE.AmbientLight(0xff8888, 40); 
   scene.add(ambientLight);
 
-  const directionalLight = new THREE.DirectionalLight(0xcc2222, 0); // Red directional
+  const directionalLight = new THREE.DirectionalLight(0xff2222, 0); 
   directionalLight.intensity = 0;
   directionalLight.position.set(-0.47, -0.32, -1);
   directionalLight.castShadow = true;
@@ -16,10 +17,16 @@ const setLighting = (scene: THREE.Scene) => {
   directionalLight.shadow.camera.far = 50;
   scene.add(directionalLight);
 
-  const pointLight = new THREE.PointLight(0xff3333, 0, 100, 3); // Glow red point light
+  // Original point light
+  const pointLight = new THREE.PointLight(0xff3333, 0, 100, 3); 
   pointLight.position.set(3, 12, 4);
   pointLight.castShadow = true;
   scene.add(pointLight);
+
+  // New ominous red face/rim light to illuminate the model
+  const faceLight = new THREE.PointLight(0xff0000, 80, 20);
+  faceLight.position.set(0, 15, 23); // Positioned near the camera, hitting the face
+  scene.add(faceLight);
 
   new RGBELoader()
     .setPath("/models/")
