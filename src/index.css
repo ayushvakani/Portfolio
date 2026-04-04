@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
 
 :root {
-  font-family: "Geist", sans-serif;
+  font-family: "Courier Prime", monospace;
 
   font-optical-sizing: auto;
   font-style: normal;
@@ -18,8 +18,13 @@
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
-  --accentColor: #5eead4;
-  --backgroundColor: #0a0e17;
+  
+  --red: #CC2222;
+  --dark: #0A0000;
+  --glow: #FF3333;
+  
+  --accentColor: var(--red);
+  --backgroundColor: var(--dark);
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -30,7 +35,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Geist", sans-serif;
+  font-family: "Special Elite", serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 body {
@@ -44,6 +51,7 @@ a {
 
 a:hover {
   color: var(--accentColor);
+  text-shadow: 0 0 10px var(--glow), 0 0 20px var(--red);
 }
 
 main {
@@ -66,7 +74,8 @@ main {
 body {
   margin: 0;
   height: auto;
-  background-color: #050810;
+  background-color: var(--dark);
+  background: radial-gradient(circle at center, #0A0000 0%, #150000 70%, rgba(204, 34, 34, 0.1) 100%);
   flex-grow: 1;
   --cWidth: calc(100% - 30px);
   --cMaxWidth: 1920px;
