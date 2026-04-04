@@ -3,8 +3,8 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  // Brighter white/warm ambient light so the model's base textures are visible
-  const ambientLight = new THREE.AmbientLight(0xffdddd, 80); 
+  // Reverted to original crisp white ambient light so the model remains clear
+  const ambientLight = new THREE.AmbientLight(0xffffff, 50); 
   scene.add(ambientLight);
 
   const directionalLight = new THREE.DirectionalLight(0xff2222, 0); 
@@ -24,7 +24,7 @@ const setLighting = (scene: THREE.Scene) => {
   scene.add(pointLight);
 
   // New ominous red face/rim light to illuminate the model
-  const faceLight = new THREE.PointLight(0xff0000, 80, 20);
+  const faceLight = new THREE.PointLight(0xff0000, 20, 20);
   faceLight.position.set(0, 15, 23); // Positioned near the camera, hitting the face
   scene.add(faceLight);
 
